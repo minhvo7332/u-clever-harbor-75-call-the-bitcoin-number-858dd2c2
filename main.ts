@@ -104,7 +104,7 @@ function buildCall(): string {
   // (the median sits where the cascade points).
   return (
     `Bitcoin: ${formatUsd(call)} at 00:00 UTC on 8 December 2026. ` +
-    `Three straight 9–10% down days cut BTC ${WEEK_DROP_PCT}% in a week to ` +
+    `Three straight 9–11% down days cut BTC ${WEEK_DROP_PCT}% in a week to ` +
     `${formatUsd(LAST_CLOSE)}, testing a ${formatUsd(TESTED_LOW)} low, and with ` +
     `$${DAILY_VOLUME_BN}B+ daily volume ` +
     `still liquidating leveraged longs, the CQR-calibrated fan's median ${direction}.`
