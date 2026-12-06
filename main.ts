@@ -107,7 +107,7 @@ function buildCall(): string {
     `Three straight 9–10% down days cut BTC ${WEEK_DROP_PCT}% in a week to ` +
     `${formatUsd(LAST_CLOSE)}, testing a ${formatUsd(TESTED_LOW)} low, and with ` +
     `$${DAILY_VOLUME_BN}B+ daily volume ` +
-    `still flushing leveraged longs, the CQR-calibrated fan's median ${direction}.`
+    `still liquidating leveraged longs, the CQR-calibrated fan's median ${direction}.`
   );
 }
 
