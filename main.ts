@@ -125,7 +125,6 @@ function main(): void {
   const fs = require("node:fs");
   const path = require("node:path");
   fs.mkdirSync(outDir, { recursive: true, mode: 0o755 });
-  fs.chmodSync(outDir, 0o755);
   const outFile = path.join(outDir, "entry.txt");
   fs.writeFileSync(outFile, text, { encoding: "utf8", mode: 0o644 });
   fs.chmodSync(outFile, 0o644);
