@@ -33,6 +33,8 @@ type Fan = {
 
 // Daily closes, 1–5 Dec 2026 (Binance BTC/USDT, USD).
 const CLOSES: number[] = [60378, 59161, 52853, 45500, 45028];
+// Last close in CLOSES — the launch point of the fan.
+const LAST_CLOSE = CLOSES[CLOSES.length - 1];
 // 24h volume on the day the call was written, USD billions (sources:
 // CoinGecko/Coinbase ~$104–114B). Only used as a named flow in the text.
 const DAILY_VOLUME_BN = 100;
@@ -102,8 +104,9 @@ function buildCall(): string {
   // (the median sits where the cascade points).
   return (
     `Bitcoin: ${formatUsd(call)} at 00:00 UTC on 8 December 2026. ` +
-    `Three straight 9–10% down days cut BTC ${WEEK_DROP_PCT}% in a week to a ` +
-    `${formatUsd(TESTED_LOW)} low, and with $${DAILY_VOLUME_BN}B+ daily volume ` +
+    `Three straight 9–10% down days cut BTC ${WEEK_DROP_PCT}% in a week to ` +
+    `${formatUsd(LAST_CLOSE)}, testing a ${formatUsd(TESTED_LOW)} low, and with ` +
+    `$${DAILY_VOLUME_BN}B+ daily volume ` +
     `still flushing leveraged longs, the CQR-calibrated fan's median ${direction}.`
   );
 }
